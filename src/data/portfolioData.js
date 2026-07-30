@@ -1,0 +1,154 @@
+export const personalInfo = {
+  name: "Pooja A",
+  nickname: "Pooja",
+  role: "UI/UX Designer",
+  bio: "I turn intricate problems into intuitive, scalable experiences that people genuinely enjoy using.",
+  dob: "17 December 2003",
+  location: "Bengaluru, India",
+  phone: "+91-8660135491",
+  email: "poojamatrubai@gmail.com",
+  coffeeCount: "350+",
+  musicPreference: "Lofi Beats & Indie Pop",
+  designPhilosophy: "Form follows feeling & function",
+  education: [
+    {
+      degree: "Masters of Computer Applications (MCA)",
+      institution: "PES University, Bengaluru",
+      period: "2024 — 2026",
+      score: "CGPA: 8.0"
+    },
+    {
+      degree: "Bachelor of Computer Applications (BCA)",
+      institution: "St. Joseph's College, Bengaluru",
+      period: "2021 — 2024",
+      score: "CGPA: 9.0"
+    }
+  ],
+  languages: [
+    { name: "Marathi", level: "Mother Tongue" },
+    { name: "English", level: "Fluent" },
+    { name: "Hindi", level: "Fluent" },
+    { name: "Kannada", level: "Conversational" }
+  ],
+  experience: [
+    {
+      title: "UI/UX Design Intern",
+      company: "TransOrg Analytics",
+      period: "Jan 2026 — July 2026",
+      location: "Bengaluru, India",
+      description: "Working on enterprise AI products, designing intuitive interfaces, user flows and dashboards. Collaborating closely with developers and stakeholders to deliver seamless digital experiences."
+    }
+  ]
+};
+
+export const featuredProjects = [
+  {
+    id: "transorg-analytics",
+    title: "TransOrg Analytics",
+    subtitle: "Enterprise AI Dashboard & Design System",
+    category: "Enterprise AI",
+    image: "/assets/transorg.jpg",
+    projectUrl: "https://www.figma.com/design/DQksGIdFXzzHeiaoBnaazo/transorg?node-id=0-1&t=2Z79A9k0KNwNZBsu-1",
+    tags: ["Enterprise AI", "Dashboard Design", "Design System", "Developer Collaboration"],
+    description: "Redesigned enterprise analytics suite for multi-modal AI workflows, unifying 14+ internal tools into a coherent design system.",
+    fullDetails: {
+      client: "TransOrg Analytics",
+      timeline: "6 Months (Jan 2026 - Jul 2026)",
+      role: "Lead UI/UX Design Intern",
+      overview: "TransOrg Analytics requested a complete design overhaul for their enterprise AI suite. Analysts were struggling to track model training latency and data node pipelines due to fragmented internal interfaces.",
+      challenge: "Transforming dense machine learning telemetry and model graph architectures into clean, intuitive dashboard cards without oversimplifying critical metrics.",
+      solution: [
+        "Architected a scalable atomic design system with WCAG AAA compliant dark and light themes.",
+        "Created an interactive AI node pipeline graph viewer for live model execution monitoring.",
+        "Engineered reusable Figma component kits that cut developer handoff time by 40%."
+      ],
+      impact: "Adopted across 4 enterprise client suites with 94.7% positive usability feedback from senior data engineers."
+    }
+  },
+  {
+    id: "heui-color-analysis",
+    title: "HEUI (Hue-AI)",
+    subtitle: "AI Personal Color Analysis & Palette Generator",
+    category: "AI & UX Research",
+    image: "/assets/heui.jpg",
+    projectUrl: "https://www.figma.com/design/7CF4kL8mfUBCttVQYd7uPf/Heui?node-id=0-1&t=c9OAxCE9x3KXhCeq-1",
+    tags: ["AI Color Analysis", "UX Research", "Machine Learning", "React", "Personal Project"],
+    description: "An intelligent personal color analysis assistant that evaluates undertones via camera input and generates WCAG-compliant color palettes.",
+    fullDetails: {
+      client: "Personal Project",
+      timeline: "3 Months",
+      role: "Solo Product Designer & Developer",
+      overview: "HEUI was born out of a desire to streamline personal color theory for digital designers and everyday users, blending computer vision with aesthetic palette curation.",
+      challenge: "Mapping complex color undertones accurately under varying lighting conditions while presenting seasonal color recommendations in a warm, Korean-aesthetic UI.",
+      solution: [
+        "Designed camera overlay guides for user self-scans with real-time feedback.",
+        "Built automated palette swatches categorized by seasonal tones (Autumn Muted, Spring Bright, etc.).",
+        "Added instant CSS / Tailwind code snippet exports for front-end developers."
+      ],
+      impact: "Gained 1,200+ active monthly users and praise for its dreamy, soft-pastel interface design."
+    }
+  },
+  {
+    id: "near-app",
+    title: "NEAR",
+    subtitle: "Discover what’s near.",
+    category: "Location Discovery & Hackathon",
+    image: "/assets/near.jpg",
+    projectUrl: "https://drive.google.com/drive/folders/193zLd0rC-DFhcA4pN2E6dytSh8d-v0M-",
+    tags: ["Location Discovery", "30-Hour Hackathon", "Rapid Research", "Figma Prototype", "UI Design"],
+    description: "A location discovery app designed in a 30-hour hackathon, moving from rapid research and user flows to a high-fidelity interactive prototype.",
+    fullDetails: {
+      client: "30-Hour Hackathon Project",
+      timeline: "30-Hour Hackathon",
+      role: "UI Designer",
+      delivered: "Rapid research, user flows, wireframes, high-fidelity screens, interactive prototype and a reusable design system.",
+      focus: "Clear information architecture, accessible interactions and rapid iteration under pressure.",
+      overview: "NEAR is a location discovery app designed in a 30-hour hackathon, moving from rapid research and user flows to a high-fidelity interactive prototype.",
+      challenge: "Executing an end-to-end product design cycle under extreme time constraints while maintaining clear information architecture, accessible interactions, and rapid iteration under pressure.",
+      solution: [
+        "Executed rapid research and structured intuitive user flows.",
+        "Designed high-fidelity screens and built an interactive prototype.",
+        "Created a reusable design system for cohesive UI layout under pressure."
+      ],
+      impact: "Pitched live at Parallax Hackathon with a complete high-fidelity prototype and design system."
+    }
+  }
+];
+
+export const skillsList = [
+  { name: "Figma", category: "Design & Prototyping", color: "#F24E1E", icon: "🎨", level: "Expert" },
+  { name: "Photoshop", category: "Graphic & Photo Editing", color: "#31A8FF", icon: "✨", level: "Advanced" },
+  { name: "Affinity", category: "Vector & Illustration", color: "#25B1D2", icon: "✒️", level: "Advanced" },
+  { name: "Canva", category: "Quick Assets & Marketing", color: "#00C4CC", icon: "🌸", level: "Proficient" },
+  { name: "React", category: "Frontend Web Apps", color: "#61DAFB", icon: "⚛️", level: "Advanced" },
+  { name: "HTML5", category: "Semantic Web Structure", color: "#E34F26", icon: "📄", level: "Expert" },
+  { name: "CSS3 / Styling", category: "Design Systems & Layouts", color: "#1572B6", icon: "💎", level: "Expert" },
+  { name: "JavaScript", category: "Interactive Micro-interactions", color: "#F7DF1E", icon: "⚡", level: "Advanced" }
+];
+
+export const testimonials = [
+  {
+    quote: "Pooja brings a unique blend of visual beauty and technical rigor. She designs complex enterprise dashboards with the polish of a high-end consumer app!",
+    author: "Senior Product Lead",
+    organization: "TransOrg Analytics",
+    accentBg: "#FCE7F0",
+    tapeColor: "washi-tape-pink",
+    rotation: "-2deg"
+  },
+  {
+    quote: "Working with Pooja is an absolute delight. Her attention to typography, micro-interactions, and user research turns good products into unforgettable experiences.",
+    author: "Design Mentor",
+    organization: "PES University",
+    accentBg: "#EAE6F8",
+    tapeColor: "washi-tape-lavender",
+    rotation: "1.5deg"
+  },
+  {
+    quote: "Pooja has an extraordinary instinct for soft aesthetics while keeping usability and accessibility front and center. A true creative mind!",
+    author: "Engineering Partner",
+    organization: "HEUI Collaborator",
+    accentBg: "#FEF5D0",
+    tapeColor: "washi-tape-green",
+    rotation: "-1deg"
+  }
+];
