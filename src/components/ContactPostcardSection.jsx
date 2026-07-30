@@ -8,6 +8,15 @@ export default function ContactPostcardSection() {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(false);
+  const [showInbox, setShowInbox] = useState(false);
+  const [notes, setNotes] = useState(() => {
+    try {
+      const saved = localStorage.getItem('pooja_postcard_notes');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(personalInfo.email);
@@ -17,13 +26,37 @@ export default function ContactPostcardSection() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const newNote = {
+      id: Date.now(),
+      name,
+      email,
+      message,
+      date: new Date().toLocaleString()
+    };
+    const updatedNotes = [newNote, ...notes];
+    setNotes(updatedNotes);
+    try {
+      localStorage.setItem('pooja_postcard_notes', JSON.stringify(updatedNotes));
+    } catch (err) {
+      console.error(err);
+    }
     setSent(true);
+
+    // Open mailto link as fallback option so note is also emailed directly to Pooja's inbox
+    const mailtoUrl = `mailto:${personalInfo.email}?subject=${encodeURIComponent(`Postcard Note from ${name}`)}&body=${encodeURIComponent(`From: ${name} (${email})\n\nNote:\n${message}`)}`;
+    window.open(mailtoUrl, '_blank');
+
     setTimeout(() => {
       setSent(false);
       setName('');
       setEmail('');
       setMessage('');
     }, 4000);
+  };
+
+  const handleClearInbox = () => {
+    setNotes([]);
+    localStorage.removeItem('pooja_postcard_notes');
   };
 
   return (
@@ -39,7 +72,7 @@ export default function ContactPostcardSection() {
         
         {/* Section Header */}
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FEF5D0] rounded-full border border-[#EBE1B5]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-[#FEF5D0] rounded-full border border-[#EBE1B5] shadow-xs">
             <span className="font-handwritten text-lg text-[#1C1B1F]">postcard inbox ♡</span>
           </div>
           <h2 className="font-serif-editorial text-4xl sm:text-6xl font-bold tracking-tight text-[#1C1B1F]">
@@ -48,6 +81,16 @@ export default function ContactPostcardSection() {
           <p className="text-sm sm:text-base text-[#5E5B68] max-w-lg mx-auto font-normal">
             Whether you have an exciting UI/UX project, an enterprise AI challenge, or just want to talk about design rituals—send me a postcard!
           </p>
+          
+          {/* Postcard Inbox Inspector Button */}
+          <div className="pt-2">
+            <button
+              onClick={() => setShowInbox(true)}
+              className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#EAE6F8] text-[#6C5CE7] border border-[#D8D2E8] text-xs font-bold rounded-full hover:bg-[#6C5CE7] hover:text-white transition-all shadow-xs"
+            >
+              <span>📥 View Received Postcards ({notes.length})</span>
+            </button>
+          </div>
         </div>
 
         {/* Postcard Container Box */}
@@ -211,6 +254,78 @@ export default function ContactPostcardSection() {
         </div>
 
       </div>
+
+      {/* Postcard Inbox Modal Popup */}
+      {showInbox && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1C1B1F]/60 backdrop-blur-md animate-fadeIn">
+          <div 
+            className="relative w-full max-w-2xl bg-[#FAFAFA] rounded-3xl border border-[#E4E2EB] shadow-2xl overflow-hidden max-h-[85vh] flex flex-col my-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Top Bar */}
+            <div className="px-6 py-4 bg-white border-b border-[#E4E2EB] flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="text-xl">📮</span>
+                <h3 className="font-serif-editorial text-2xl font-bold text-[#1C1B1F]">
+                  Received Postcard Notes ({notes.length})
+                </h3>
+              </div>
+              <button
+                onClick={() => setShowInbox(false)}
+                className="p-1.5 rounded-full bg-[#FAFAFA] hover:bg-[#F0EDF5] text-[#1C1B1F] border border-[#E4E2EB] transition-colors"
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-6 space-y-4 overflow-y-auto max-h-[60vh]">
+              {notes.length === 0 ? (
+                <div className="text-center py-12 space-y-2">
+                  <span className="text-4xl block">📬</span>
+                  <p className="font-serif-editorial text-xl font-bold text-[#1C1B1F]">Your Postcard Box is Empty</p>
+                  <p className="text-xs text-[#5E5B68]">
+                    Send a test postcard note using the form to see it saved right here!
+                  </p>
+                </div>
+              ) : (
+                notes.map((n) => (
+                  <div key={n.id} className="p-5 bg-white rounded-2xl border border-[#E4E2EB] shadow-sm space-y-3 relative">
+                    <div className="flex items-center justify-between border-b border-[#F0EDF5] pb-2">
+                      <div>
+                        <h4 className="font-serif-editorial text-lg font-bold text-[#1C1B1F]">{n.name}</h4>
+                        <a href={`mailto:${n.email}`} className="text-xs text-[#6C5CE7] hover:underline font-mono">{n.email}</a>
+                      </div>
+                      <span className="text-[10px] text-[#5E5B68] font-mono">{n.date}</span>
+                    </div>
+                    <p className="font-handwritten text-xl text-[#1C1B1F] whitespace-pre-wrap leading-relaxed">
+                      "{n.message}"
+                    </p>
+                  </div>
+                ))
+              )}
+            </div>
+
+            {/* Modal Footer */}
+            <div className="px-6 py-4 bg-white border-t border-[#E4E2EB] flex items-center justify-between">
+              {notes.length > 0 ? (
+                <button
+                  onClick={handleClearInbox}
+                  className="px-4 py-2 text-xs font-bold text-[#E84393] hover:bg-[#FCE7F0] rounded-full transition-colors"
+                >
+                  Clear All Notes
+                </button>
+              ) : <div />}
+              <button
+                onClick={() => setShowInbox(false)}
+                className="px-6 py-2 bg-[#1C1B1F] text-white text-xs font-bold rounded-full hover:bg-[#6C5CE7] transition-colors"
+              >
+                Close Inbox
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
