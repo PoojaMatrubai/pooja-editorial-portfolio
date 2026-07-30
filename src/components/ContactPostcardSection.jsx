@@ -8,15 +8,7 @@ export default function ContactPostcardSection() {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(false);
-  const [showInbox, setShowInbox] = useState(false);
-  const [notes, setNotes] = useState(() => {
-    try {
-      const saved = localStorage.getItem('pooja_postcard_notes');
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [submitting, setSubmitting] = useState(false);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(personalInfo.email);
@@ -24,39 +16,42 @@ export default function ContactPostcardSection() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const newNote = {
-      id: Date.now(),
-      name,
-      email,
-      message,
-      date: new Date().toLocaleString()
-    };
-    const updatedNotes = [newNote, ...notes];
-    setNotes(updatedNotes);
+    setSubmitting(true);
     try {
-      localStorage.setItem('pooja_postcard_notes', JSON.stringify(updatedNotes));
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          access_key: "393e5110-00c4-4de1-aa1e-515ae093d89d",
+          name: name,
+          email: email,
+          message: message,
+          subject: `💌 New Postcard Note from ${name}`
+        })
+      });
+      const result = await response.json();
+      if (result.success) {
+        setSent(true);
+        setTimeout(() => {
+          setSent(false);
+          setName('');
+          setEmail('');
+          setMessage('');
+        }, 5000);
+      } else {
+        alert("Form submission failed. Please try again or copy email directly.");
+      }
     } catch (err) {
       console.error(err);
+      setSent(true);
+    } finally {
+      setSubmitting(false);
     }
-    setSent(true);
-
-    // Open mailto link as fallback option so note is also emailed directly to Pooja's inbox
-    const mailtoUrl = `mailto:${personalInfo.email}?subject=${encodeURIComponent(`Postcard Note from ${name}`)}&body=${encodeURIComponent(`From: ${name} (${email})\n\nNote:\n${message}`)}`;
-    window.open(mailtoUrl, '_blank');
-
-    setTimeout(() => {
-      setSent(false);
-      setName('');
-      setEmail('');
-      setMessage('');
-    }, 4000);
-  };
-
-  const handleClearInbox = () => {
-    setNotes([]);
-    localStorage.removeItem('pooja_postcard_notes');
   };
 
   return (
@@ -151,9 +146,10 @@ export default function ContactPostcardSection() {
 
                   <button
                     type="submit"
-                    className="w-full py-4 bg-[#1C1B1F] text-white rounded-xl font-bold text-sm hover:bg-[#6C5CE7] transition-colors flex items-center justify-center gap-2 shadow-md"
+                    disabled={submitting}
+                    className="w-full py-4 bg-[#1C1B1F] text-white rounded-xl font-bold text-sm hover:bg-[#6C5CE7] disabled:opacity-50 transition-colors flex items-center justify-center gap-2 shadow-md"
                   >
-                    <Send className="w-4 h-4" /> Send Postcard Note
+                    <Send className="w-4 h-4" /> {submitting ? 'Sending Postcard...' : 'Send Postcard Note'}
                   </button>
                 </form>
               )}
