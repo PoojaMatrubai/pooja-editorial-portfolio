@@ -205,17 +205,17 @@ export default function ContactPostcardSection() {
                 </span>
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <a
-                    href="https://linkedin.com"
+                    href={personalInfo.linkedin}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="flex items-center gap-2 p-2.5 bg-[#FAFAFA] border border-[#E4E2EB] rounded-lg hover:border-[#6C5CE7] hover:bg-[#EAE6F8]/40 transition-all font-medium"
                   >
                     <Linkedin className="w-4 h-4 text-[#0A66C2]" /> LinkedIn
                   </a>
                   <a
-                    href="https://github.com"
+                    href={personalInfo.github}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="flex items-center gap-2 p-2.5 bg-[#FAFAFA] border border-[#E4E2EB] rounded-lg hover:border-[#6C5CE7] hover:bg-[#EAE6F8]/40 transition-all font-medium"
                   >
                     <Github className="w-4 h-4 text-[#1C1B1F]" /> GitHub
@@ -223,12 +223,11 @@ export default function ContactPostcardSection() {
                 </div>
 
                 <a
-                  href="#hero"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    alert("Pooja A's Resume is ready for download! (PDF preview loaded)");
-                  }}
-                  className="w-full flex items-center justify-center gap-2 p-3 bg-[#E2EEDD] border border-[#C6DFC0] text-[#2D6A4F] font-bold rounded-xl text-xs hover:bg-[#C6DFC0] transition-colors mt-2"
+                  href="/Pooja_A_Resume.pdf"
+                  download="Pooja_A_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-center gap-2 p-3 bg-[#E2EEDD] border border-[#C6DFC0] text-[#2D6A4F] font-bold rounded-xl text-xs hover:bg-[#C6DFC0] transition-colors mt-2 shadow-xs"
                 >
                   <FileText className="w-4 h-4" /> Download Full Resume (PDF)
                 </a>

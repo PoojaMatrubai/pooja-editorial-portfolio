@@ -51,11 +51,13 @@ export default function HeroSection() {
               </a>
 
               <a
-                href="#contact"
+                href="/Pooja_A_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#FFFFFF] border border-[#E4E2EB] text-[#1C1B1F] rounded-2xl font-medium text-sm shadow-sm hover:border-[#6C5CE7] hover:bg-[#F3EFFC] transition-all duration-200 transform hover:-translate-y-0.5"
               >
                 <FileText className="w-4 h-4 text-[#6C5CE7]" />
-                <span>Contact & Resume</span>
+                <span>Download Resume (PDF)</span>
               </a>
             </div>
 
