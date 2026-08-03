@@ -114,7 +114,7 @@ export default function FeaturedWorkSection() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-white border border-[#E4E2EB] text-xs font-semibold text-[#5E5B68] hover:text-[#6C5CE7] hover:border-[#6C5CE7] rounded-full transition-all shadow-sm hover:scale-105"
                         >
-                          <span>{project.title === 'NEAR' ? 'Google Drive ↗' : 'Figma Design ↗'}</span>
+                          <span>{project.title === 'NEAR' ? 'Google Drive ↗' : project.title === 'Lento Caffè' ? 'Live Prototype ↗' : 'Figma Design ↗'}</span>
                         </a>
                       )}
                     </div>

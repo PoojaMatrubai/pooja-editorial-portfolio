@@ -46,6 +46,45 @@ export const personalInfo = {
 
 export const featuredProjects = [
   {
+    id: "lento-caffe",
+    title: "Lento Caffè",
+    subtitle: "A Slow Italian Coffee Experience",
+    category: "Mobile-First UX & Brand Experience",
+    image: "/assets/lento.png",
+    projectUrl: "https://lentocaffe.framer.website/",
+    mobileUrl: "https://lentocaffe.framer.website/phone",
+    tags: ["Mobile-First UX", "Specialty Coffee", "Framer Prototype", "Kinfolk Editorial", "Interactive Journey"],
+    description: "A premium Italian-inspired coffee experience designed mobile-first. Blends slow Italian coffee culture with Indian hospitality to create an immersive digital product experience.",
+    fullDetails: {
+      client: "Concept Brand & Framer Prototype",
+      timeline: "2026",
+      role: "Lead UI/UX Designer & Framer Builder",
+      overview: "Lento Caffè is a premium Italian-inspired coffee experience designed mobile-first. The concept blends the philosophy of slow Italian coffee culture with the warmth of Indian hospitality to create an immersive digital product experience rather than a traditional café website.",
+      challenge: "Modern café websites focus on menus and transactions. I wanted to design an experience that encourages exploration, storytelling, and emotional connection while helping users discover coffee through education and interaction.",
+      research: [
+        "Studying specialty coffee brands like Blue Bottle Coffee, Aesop, Starbucks Reserve and %Arabica.",
+        "Understanding Italian café rituals and how coffee is experienced rather than consumed.",
+        "Exploring Indian café culture and how people use cafés for work, conversations and community.",
+        "Analyzing mobile-first browsing behavior and reducing cognitive load.",
+        "Identifying opportunities to blend storytelling, education and commerce into one seamless experience."
+      ],
+      keyDecisions: [
+        "Mobile-first design approach.",
+        "Progressive disclosure to avoid overwhelming users.",
+        "Interactive \"Find Your Coffee\" journey.",
+        "Coffee Origins section with storytelling.",
+        "Editorial layouts inspired by Kinfolk and premium lifestyle magazines.",
+        "Accessible typography, spacing and touch targets.",
+        "Reusable design system and responsive components.",
+        "Motion used to improve navigation and feedback."
+      ],
+      experienceLento: {
+        websiteUrl: "https://lentocaffe.framer.website/",
+        mobileUrl: "https://lentocaffe.framer.website/phone"
+      }
+    }
+  },
+  {
     id: "transorg-analytics",
     title: "TransOrg Analytics",
     subtitle: "Enterprise AI Dashboard & Design System",

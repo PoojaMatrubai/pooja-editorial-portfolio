@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, ExternalLink, CheckCircle, Layers, Users, Zap, Award } from 'lucide-react';
+import { X, ExternalLink, CheckCircle, Layers, Users, Zap, Award, Compass, Sparkles, Smartphone, Coffee } from 'lucide-react';
 
 export default function CaseStudyModal({ project, onClose }) {
   if (!project) return null;
@@ -77,33 +77,72 @@ export default function CaseStudyModal({ project, onClose }) {
               <p className="text-sm font-semibold text-[#1C1B1F] mt-0.5">{fullDetails.timeline}</p>
             </div>
             <div>
-              <span className="text-[10px] uppercase font-bold tracking-widest text-[#5E5B68]">Impact</span>
+              <span className="text-[10px] uppercase font-bold tracking-widest text-[#5E5B68]">Category</span>
               <p className="text-sm font-bold text-[#6C5CE7] mt-0.5">{project.category}</p>
             </div>
           </div>
 
-          {/* Project Breakdown: Overview, Challenge, Solution, Impact */}
+          {/* Overview & The Challenge */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Overview */}
-            <div className="bg-white p-6 rounded-2xl border border-[#E4E2EB] space-y-3">
-              <h3 className="font-serif-editorial text-xl font-bold text-[#1C1B1F] flex items-center gap-2">
-                <Users className="w-5 h-5 text-[#6C5CE7]" /> Background & Context
-              </h3>
-              <p className="text-sm text-[#5E5B68] leading-relaxed">
-                {fullDetails.overview}
-              </p>
-            </div>
+            {fullDetails.overview && (
+              <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#E4E2EB] space-y-3">
+                <h3 className="font-serif-editorial text-2xl font-bold text-[#1C1B1F] flex items-center gap-2">
+                  <Users className="w-5 h-5 text-[#6C5CE7]" /> Overview
+                </h3>
+                <p className="text-sm sm:text-base text-[#5E5B68] leading-relaxed">
+                  {fullDetails.overview}
+                </p>
+              </div>
+            )}
 
             {/* The Challenge */}
-            <div className="bg-white p-6 rounded-2xl border border-[#E4E2EB] space-y-3">
-              <h3 className="font-serif-editorial text-xl font-bold text-[#1C1B1F] flex items-center gap-2">
-                <Zap className="w-5 h-5 text-[#E84393]" /> The Design Challenge
-              </h3>
-              <p className="text-sm text-[#5E5B68] leading-relaxed">
-                {fullDetails.challenge}
-              </p>
-            </div>
+            {fullDetails.challenge && (
+              <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#E4E2EB] space-y-3">
+                <h3 className="font-serif-editorial text-2xl font-bold text-[#1C1B1F] flex items-center gap-2">
+                  <Zap className="w-5 h-5 text-[#E84393]" /> The Challenge
+                </h3>
+                <p className="text-sm sm:text-base text-[#5E5B68] leading-relaxed">
+                  {fullDetails.challenge}
+                </p>
+              </div>
+            )}
           </div>
+
+          {/* UX Research Section */}
+          {fullDetails.research && fullDetails.research.length > 0 && (
+            <div className="bg-[#F8F7FC] p-6 sm:p-8 rounded-2xl border border-[#E4E2EB] space-y-4">
+              <h3 className="font-serif-editorial text-2xl font-bold text-[#1C1B1F] flex items-center gap-2.5">
+                <Compass className="w-5 h-5 text-[#6C5CE7]" /> UX Research
+              </h3>
+              <p className="text-xs uppercase font-mono tracking-wider text-[#5E5B68]">Research included:</p>
+              <ul className="space-y-3">
+                {fullDetails.research.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-3 text-sm sm:text-base text-[#3A3745]">
+                    <span className="w-2 h-2 rounded-full bg-[#6C5CE7] shrink-0 mt-2" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Key UX Decisions Section */}
+          {fullDetails.keyDecisions && fullDetails.keyDecisions.length > 0 && (
+            <div className="bg-[#FEF9F5] p-6 sm:p-8 rounded-2xl border border-[#F3E2D3] space-y-4">
+              <h3 className="font-serif-editorial text-2xl font-bold text-[#1C1B1F] flex items-center gap-2.5">
+                <Sparkles className="w-5 h-5 text-[#D97706]" /> Key UX Decisions
+              </h3>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {fullDetails.keyDecisions.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-3 text-sm sm:text-base text-[#1C1B1F] bg-white p-3.5 rounded-xl border border-[#F0DBC9]/60 shadow-sm">
+                    <CheckCircle className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {/* Delivered & Focus Metadata Cards */}
           {(fullDetails.delivered || fullDetails.focus) && (
@@ -132,30 +171,76 @@ export default function CaseStudyModal({ project, onClose }) {
           )}
 
           {/* Solutions Delivered */}
-          <div className="bg-[#FEF5D0]/60 p-6 sm:p-8 rounded-2xl border border-[#EBE1B5] space-y-4">
-            <h3 className="font-serif-editorial text-2xl font-bold text-[#1C1B1F] flex items-center gap-2">
-              <Layers className="w-5 h-5 text-[#854D0E]" /> UX Solutions & Artifacts
-            </h3>
-            <ul className="space-y-3">
-              {fullDetails.solution.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-3 text-sm text-[#1C1B1F]">
-                  <CheckCircle className="w-4 h-4 text-[#854D0E] shrink-0 mt-0.5" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {fullDetails.solution && fullDetails.solution.length > 0 && (
+            <div className="bg-[#FEF5D0]/60 p-6 sm:p-8 rounded-2xl border border-[#EBE1B5] space-y-4">
+              <h3 className="font-serif-editorial text-2xl font-bold text-[#1C1B1F] flex items-center gap-2">
+                <Layers className="w-5 h-5 text-[#854D0E]" /> UX Solutions & Artifacts
+              </h3>
+              <ul className="space-y-3">
+                {fullDetails.solution.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-3 text-sm text-[#1C1B1F]">
+                    <CheckCircle className="w-4 h-4 text-[#854D0E] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {/* Impact Banner */}
-          <div className="p-6 bg-gradient-to-r from-[#EAE6F8] to-[#FCE7F0] rounded-2xl border border-[#E4E2EB] flex items-center justify-between">
-            <div className="space-y-1">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#6C5CE7]">Key Results & Validation</span>
-              <p className="font-serif-editorial text-lg font-bold text-[#1C1B1F]">
-                {fullDetails.impact}
-              </p>
+          {fullDetails.impact && (
+            <div className="p-6 bg-gradient-to-r from-[#EAE6F8] to-[#FCE7F0] rounded-2xl border border-[#E4E2EB] flex items-center justify-between">
+              <div className="space-y-1">
+                <span className="text-xs font-bold uppercase tracking-widest text-[#6C5CE7]">Key Results & Validation</span>
+                <p className="font-serif-editorial text-lg font-bold text-[#1C1B1F]">
+                  {fullDetails.impact}
+                </p>
+              </div>
+              <Award className="w-8 h-8 text-[#6C5CE7] hidden sm:block" />
             </div>
-            <Award className="w-8 h-8 text-[#6C5CE7] hidden sm:block" />
-          </div>
+          )}
+
+          {/* Experience Lento Section */}
+          {(fullDetails.experienceLento || project.id === 'lento-caffe') && (
+            <div className="p-8 sm:p-10 bg-gradient-to-br from-[#2D2422] via-[#1C1B1F] to-[#3B2D29] text-white rounded-3xl border border-[#4A3B37] shadow-xl space-y-6 relative overflow-hidden">
+              <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-[#E84393]/20 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute -left-10 -top-10 w-48 h-48 bg-[#6C5CE7]/20 rounded-full blur-3xl pointer-events-none" />
+
+              <div className="relative z-10 space-y-2">
+                <span className="font-handwritten text-xl text-[#F5D0A9] flex items-center gap-2">
+                  <Coffee className="w-5 h-5 text-[#F5D0A9]" /> live prototype spread ♡
+                </span>
+                <h2 className="font-serif-editorial text-3xl sm:text-4xl font-bold text-white">
+                  Experience Lento
+                </h2>
+                <p className="text-sm sm:text-base text-[#D4C8C5] max-w-2xl leading-relaxed">
+                  Immerse yourself in slow Italian coffee culture. Interact with the live Framer prototype across desktop and mobile devices.
+                </p>
+              </div>
+
+              <div className="relative z-10 flex flex-wrap items-center gap-4 pt-2">
+                <a
+                  href={fullDetails.experienceLento?.websiteUrl || "https://lentocaffe.framer.website/"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-7 py-3.5 bg-[#F5D0A9] hover:bg-[#EAC098] text-[#1C1B1F] font-bold text-sm sm:text-base rounded-full shadow-lg transition-all duration-300 inline-flex items-center gap-2 transform hover:-translate-y-0.5"
+                >
+                  <span>View Live Prototype</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+
+                <a
+                  href={fullDetails.experienceLento?.mobileUrl || "https://lentocaffe.framer.website/phone"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm rounded-full border border-white/20 transition-all duration-300 inline-flex items-center gap-2 backdrop-blur-sm"
+                >
+                  <Smartphone className="w-4 h-4 text-[#F5D0A9]" />
+                  <span>Mobile Prototype ↗</span>
+                </a>
+              </div>
+            </div>
+          )}
 
         </div>
 
@@ -175,7 +260,13 @@ export default function CaseStudyModal({ project, onClose }) {
               rel="noopener noreferrer"
               className="px-6 py-2.5 bg-[#6C5CE7] hover:bg-[#5b4bc4] text-white text-xs font-bold rounded-full transition-all duration-300 shadow-md inline-flex items-center gap-2 transform hover:-translate-y-0.5"
             >
-              <span>{project.title === 'NEAR' ? 'Open Google Drive Folder' : 'Open Figma Design Spread'}</span>
+              <span>
+                {project.title === 'NEAR'
+                  ? 'Open Google Drive Folder'
+                  : project.title === 'Lento Caffè'
+                  ? 'View Live Prototype'
+                  : 'Open Figma Design Spread'}
+              </span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           ) : (
