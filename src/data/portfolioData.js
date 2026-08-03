@@ -85,6 +85,56 @@ export const featuredProjects = [
     }
   },
   {
+    id: "vybe",
+    title: "VYBE",
+    subtitle: "Turn Reels Into Real Trips",
+    category: "AI Travel Planning Platform • UX/UI Design • Product Design",
+    image: "/assets/vybe-hero.png",
+    gallery: [
+      { url: "/assets/vybe-hero.png", title: "Marketing Website Hero", caption: "Turn Reels Into Real Trips — Social discovery meets AI planning" },
+      { url: "/assets/vybe-creators.png", title: "Creator Discovery Feed", caption: "Travel Through Creators — Discover authentic recommendations" },
+      { url: "/assets/vybe-stays.png", title: "Intelligent Stays & Neighborhoods", caption: "Stay Where Your Trip Happens — Context-aware lodging recommendations" }
+    ],
+    projectUrl: "https://www.figma.com",
+    tags: ["AI Travel Planning", "UX/UI Design", "Product Design", "Social Discovery", "AI Itinerary Builder"],
+    description: "VYBE is an AI-powered travel companion that transforms travel inspiration from Instagram Reels and YouTube Shorts into personalized itineraries. Instead of jumping between social media, maps, booking sites and notes, users can discover destinations, explore creator recommendations, plan their trip and organize everything in one seamless experience.",
+    fullDetails: {
+      client: "AI Product & Travel UX Concept",
+      timeline: "2026",
+      role: "Lead UI/UX & Product Designer",
+      overview: "VYBE reimagines modern travel planning by combining AI, social discovery and intelligent recommendations into one unified platform.",
+      aboutPoints: [
+        "Discover destinations through creator content",
+        "Know the best time to visit",
+        "Explore trending attractions and hidden gems",
+        "Find local food and experiences",
+        "Discover intelligent hotel recommendations",
+        "Build AI-generated itineraries",
+        "Organize an entire trip in one place"
+      ],
+      researchText: "Our research focused on understanding how people actually plan trips today. We found that most travelers constantly switch between Instagram, YouTube, Google Maps, Booking.com, Reddit and Notes before finalizing a trip.",
+      painPoints: [
+        "Information scattered across multiple apps",
+        "Saving travel inspiration without organization",
+        "Difficulty turning saved Reels into an itinerary",
+        "No personalized travel planning experience",
+        "Decision fatigue while choosing hotels, food and attractions"
+      ],
+      keyFeatures: [
+        "Smart Destination Discovery",
+        "Creator-powered Travel Feed",
+        "AI Travel Summaries",
+        "Intelligent Hotel Recommendations",
+        "Local Food Discovery",
+        "AI Itinerary Builder",
+        "Budget Planner",
+        "Interactive Maps",
+        "Hidden Gems",
+        "AI Travel Assistant"
+      ]
+    }
+  },
+  {
     id: "transorg-analytics",
     title: "TransOrg Analytics",
     subtitle: "Enterprise AI Dashboard & Design System",
