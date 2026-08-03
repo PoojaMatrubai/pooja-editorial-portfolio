@@ -169,7 +169,7 @@ export default function FeaturedWorkSection() {
                               : project.title === 'Lento Caffè'
                               ? 'Live Prototype ↗'
                               : project.title === 'VYBE'
-                              ? 'Design Prototype ↗'
+                              ? 'Live Website ↗'
                               : 'Figma Design ↗'}
                           </span>
                         </a>

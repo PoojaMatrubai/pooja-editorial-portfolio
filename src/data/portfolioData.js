@@ -95,7 +95,7 @@ export const featuredProjects = [
       { url: "/assets/vybe-creators.png", title: "Creator Discovery Feed", caption: "Travel Through Creators — Discover authentic recommendations" },
       { url: "/assets/vybe-stays.png", title: "Intelligent Stays & Neighborhoods", caption: "Stay Where Your Trip Happens — Context-aware lodging recommendations" }
     ],
-    projectUrl: "https://www.figma.com",
+    projectUrl: "https://vybeplanner.framer.website/",
     tags: ["AI Travel Planning", "UX/UI Design", "Product Design", "Social Discovery", "AI Itinerary Builder"],
     description: "VYBE is an AI-powered travel companion that transforms travel inspiration from Instagram Reels and YouTube Shorts into personalized itineraries. Instead of jumping between social media, maps, booking sites and notes, users can discover destinations, explore creator recommendations, plan their trip and organize everything in one seamless experience.",
     fullDetails: {
@@ -120,6 +120,7 @@ export const featuredProjects = [
         "No personalized travel planning experience",
         "Decision fatigue while choosing hotels, food and attractions"
       ],
+      designGoal: "Create a single AI-powered platform that transforms travel inspiration into an actionable trip while making planning enjoyable instead of overwhelming.",
       keyFeatures: [
         "Smart Destination Discovery",
         "Creator-powered Travel Feed",
@@ -131,7 +132,10 @@ export const featuredProjects = [
         "Interactive Maps",
         "Hidden Gems",
         "AI Travel Assistant"
-      ]
+      ],
+      experienceVybe: {
+        websiteUrl: "https://vybeplanner.framer.website/"
+      }
     }
   },
   {
