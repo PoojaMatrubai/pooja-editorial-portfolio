@@ -15,16 +15,44 @@ export const personalInfo = {
   designPhilosophy: "Form follows feeling & function",
   education: [
     {
+      id: "mca",
       degree: "Masters of Computer Applications (MCA)",
       institution: "PES University, Bengaluru",
       period: "2024 — 2026",
-      score: "CGPA: 8.0"
+      score: "CGPA: 8.03",
+      document: {
+        title: "Master of Computer Applications — Degree Certificate",
+        institution: "PES University",
+        pdfUrl: "/documents/MCA_Degree_Certificate.pdf",
+        pages: [
+          {
+            pageNumber: 1,
+            title: "Degree Certificate",
+            imageUrl: "/assets/certificates/mca-degree-p1.jpg",
+            fullResUrl: "/assets/certificates/mca-degree-p1.png"
+          }
+        ]
+      }
     },
     {
+      id: "bca",
       degree: "Bachelor of Computer Applications (BCA)",
-      institution: "St. Joseph's College, Bengaluru",
+      institution: "St. Joseph's College / Bengaluru City University",
       period: "2021 — 2024",
-      score: "CGPA: 9.0"
+      score: "CGPA: 9.0 (A++)",
+      document: {
+        title: "Bachelor of Computer Applications — Degree Certificate",
+        institution: "Bengaluru City University (St. Joseph's College Autonomous)",
+        pdfUrl: "/documents/BCA_Degree_Certificate.pdf",
+        pages: [
+          {
+            pageNumber: 1,
+            title: "Degree Certificate",
+            imageUrl: "/assets/certificates/bca-degree-p1.jpg",
+            fullResUrl: "/assets/certificates/bca-degree-p1.png"
+          }
+        ]
+      }
     }
   ],
   languages: [

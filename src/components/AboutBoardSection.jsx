@@ -1,8 +1,11 @@
-import React from 'react';
-import { Award, BookOpen, Coffee, Music, Sparkles, MapPin, Calendar, Heart, Globe, Code } from 'lucide-react';
+import React, { useState } from 'react';
+import { Award, BookOpen, Coffee, Music, Sparkles, MapPin, Calendar, Heart, Globe, Code, FileText, ExternalLink } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
+import CertificateModal from './CertificateModal';
 
 export default function AboutBoardSection() {
+  const [selectedDocument, setSelectedDocument] = useState(null);
+
   return (
     <section id="about" className="py-24 bg-[#FAFAFA] relative overflow-hidden">
       {/* Background Subtle Grid & Washi Tapes */}
@@ -150,26 +153,66 @@ export default function AboutBoardSection() {
                 {personalInfo.education.map((edu, idx) => (
                   <div 
                     key={idx} 
-                    className="p-6 bg-white rounded-2xl border border-[#E4E2EB] shadow-sm hover:border-[#6C5CE7] hover:shadow-md transition-all duration-300 relative group"
+                    className="p-6 bg-white rounded-2xl border border-[#E4E2EB] shadow-sm hover:border-[#6C5CE7] hover:shadow-md transition-all duration-300 relative group flex flex-col justify-between"
                   >
-                    <span className="text-xs font-bold px-2.5 py-1 bg-[#EAE6F8] text-[#6C5CE7] rounded-full inline-block mb-3">
-                      {edu.period}
-                    </span>
-                    <h4 className="font-serif-editorial text-lg font-bold text-[#1C1B1F] group-hover:text-[#6C5CE7] transition-colors">
-                      {edu.degree}
-                    </h4>
-                    <p className="text-xs text-[#5E5B68] mt-1 font-medium">{edu.institution}</p>
+                    <div>
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="text-xs font-bold px-2.5 py-1 bg-[#EAE6F8] text-[#6C5CE7] rounded-full inline-block">
+                          {edu.period}
+                        </span>
+
+                        {edu.document && (
+                          <button
+                            onClick={() => setSelectedDocument(edu.document)}
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#6C5CE7] hover:text-[#5B4BC4] bg-[#F3EFFC] hover:bg-[#EAE6F8] px-2.5 py-1 rounded-lg border border-[#D8D2E8] transition-colors"
+                            title="View official degree certificate"
+                          >
+                            <FileText className="w-3 h-3" />
+                            <span>View Degree</span>
+                          </button>
+                        )}
+                      </div>
+
+                      <h4 
+                        onClick={() => edu.document && setSelectedDocument(edu.document)}
+                        className={`font-serif-editorial text-lg font-bold text-[#1C1B1F] group-hover:text-[#6C5CE7] transition-colors ${
+                          edu.document ? 'cursor-pointer hover:underline' : ''
+                        }`}
+                      >
+                        {edu.degree}
+                      </h4>
+                      <p className="text-xs text-[#5E5B68] mt-1 font-medium">{edu.institution}</p>
+                    </div>
                     
                     <div className="mt-4 pt-3 border-t border-[#F0EDF5] flex items-center justify-between">
                       <span className="text-[11px] text-[#5E5B68]">Score</span>
-                      <span className="text-xs font-bold px-2 py-0.5 bg-[#E2EEDD] text-[#2D6A4F] rounded border border-[#C6DFC0]">
-                        {edu.score}
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-bold px-2 py-0.5 bg-[#E2EEDD] text-[#2D6A4F] rounded border border-[#C6DFC0]">
+                          {edu.score}
+                        </span>
+                        {edu.document && (
+                          <button
+                            onClick={() => setSelectedDocument(edu.document)}
+                            className="p-1 text-[#5E5B68] hover:text-[#6C5CE7] transition-colors"
+                            aria-label={`View certificate for ${edu.degree}`}
+                          >
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
+
+            {/* Certificate Modal Lightbox */}
+            {selectedDocument && (
+              <CertificateModal 
+                document={selectedDocument} 
+                onClose={() => setSelectedDocument(null)} 
+              />
+            )}
 
             {/* Current Role Spotlight Banner */}
             <div className="p-6 bg-gradient-to-r from-[#FCE7F0]/60 via-[#EAE6F8]/60 to-[#FEF5D0]/60 rounded-2xl border border-[#E4E2EB] flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
