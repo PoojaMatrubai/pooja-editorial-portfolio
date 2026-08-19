@@ -1,195 +1,273 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Sparkles, Eye, Layers } from 'lucide-react';
+import { ArrowUpRight, Sparkles, Folder, FolderOpen, ExternalLink, X, Eye, CheckCircle2, Bookmark } from 'lucide-react';
 import { featuredProjects } from '../data/portfolioData';
 import CaseStudyModal from './CaseStudyModal';
 
-function ProjectCardImage({ project, onOpenModal }) {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const hasGallery = project.gallery && project.gallery.length > 0;
-  const currentImg = hasGallery ? project.gallery[activeIdx].url : project.image;
-  const currentCaption = hasGallery ? project.gallery[activeIdx].caption : project.title;
-  const currentTitle = hasGallery ? project.gallery[activeIdx].title : null;
-
-  return (
-    <div className="space-y-3">
-      <div
-        onClick={onOpenModal}
-        className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#E4E2EB] bg-[#0F0F12] group-hover:scale-[1.01] transition-transform duration-500 cursor-pointer shadow-md"
-      >
-        <img
-          key={currentImg}
-          src={currentImg}
-          alt={currentCaption}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 animate-fadeIn"
-        />
-
-        {/* Gallery Badge Indicator */}
-        {hasGallery && (
-          <div className="absolute top-3 left-3 z-10">
-            <span className="px-3 py-1 bg-[#1C1B1F]/85 backdrop-blur-md border border-white/20 text-white text-[11px] font-bold rounded-full shadow-lg inline-flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#CCFF00]" />
-              {currentTitle}
-            </span>
-          </div>
-        )}
-
-        <div className="absolute inset-0 bg-[#1C1B1F]/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-          <span className="px-5 py-2.5 bg-white/95 backdrop-blur-md text-[#1C1B1F] text-xs font-bold rounded-full shadow-lg flex items-center gap-2 transform translate-y-2 group-hover:translate-y-0 transition-transform">
-            <Eye className="w-4 h-4 text-[#6C5CE7]" /> Quick View Spread
-          </span>
-        </div>
-      </div>
-
-      {/* Gallery Selector Pills */}
-      {hasGallery && (
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-          {project.gallery.map((item, gIdx) => (
-            <button
-              key={gIdx}
-              onClick={(e) => {
-                e.stopPropagation();
-                setActiveIdx(gIdx);
-              }}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all duration-300 flex items-center gap-2 border ${
-                activeIdx === gIdx
-                  ? 'bg-[#1C1B1F] text-white border-[#1C1B1F] shadow-sm scale-[1.02]'
-                  : 'bg-white text-[#5E5B68] border-[#E4E2EB] hover:border-[#1C1B1F] hover:text-[#1C1B1F]'
-              }`}
-            >
-              <span className={`w-1.5 h-1.5 rounded-full ${activeIdx === gIdx ? 'bg-[#CCFF00]' : 'bg-[#D1D0D6]'}`} />
-              <span>{item.title}</span>
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
 export default function FeaturedWorkSection() {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [expandedFolderId, setExpandedFolderId] = useState('lento-caffe');
+
+  // Custom tactile folder styles & colors for each project
+  const folderThemes = {
+    'lento-caffe': {
+      tabBg: 'bg-[#F4D8E1]',
+      tabText: 'text-[#2D1E18]',
+      bodyBg: 'bg-[#FAF0F4]',
+      accentColor: '#E84393',
+      folderNo: 'FOLDER 01',
+      label: 'MOBILE-FIRST UX & BRAND'
+    },
+    'vybe': {
+      tabBg: 'bg-[#D8E8F2]',
+      tabText: 'text-[#2D1E18]',
+      bodyBg: 'bg-[#EBF3F8]',
+      accentColor: '#0984E3',
+      folderNo: 'FOLDER 02',
+      label: 'AI TRAVEL PLATFORM'
+    },
+    'transorg-analytics': {
+      tabBg: 'bg-[#FDE68A]',
+      tabText: 'text-[#2D1E18]',
+      bodyBg: 'bg-[#FEF7D8]',
+      accentColor: '#D97706',
+      folderNo: 'FOLDER 03',
+      label: 'ENTERPRISE AI DASHBOARD'
+    },
+    'heui-color-analysis': {
+      tabBg: 'bg-[#C7D2FE]',
+      tabText: 'text-[#2D1E18]',
+      bodyBg: 'bg-[#EEF2FF]',
+      accentColor: '#4F46E5',
+      folderNo: 'FOLDER 04',
+      label: 'AI COLOR ANALYSIS'
+    },
+    'near-app': {
+      tabBg: 'bg-[#EAE6F8]',
+      tabText: 'text-[#2D1E18]',
+      bodyBg: 'bg-[#F4F1FC]',
+      accentColor: '#6C5CE7',
+      folderNo: 'FOLDER 05',
+      label: 'LOCATION & HACKATHON'
+    }
+  };
+
+  const handleFolderClick = (project) => {
+    if (expandedFolderId === project.id) {
+      setSelectedProject(project);
+    } else {
+      setExpandedFolderId(project.id);
+    }
+  };
 
   return (
-    <section id="work" className="py-24 bg-white relative overflow-hidden">
-      {/* Editorial Grid Background */}
-      <div className="absolute inset-0 bg-grid-paper opacity-50 pointer-events-none" />
+    <section id="work" className="py-32 bg-[#2D1E18] relative overflow-hidden bg-polka-dots-dark">
+      
+      {/* Background Subtle Ambient Glow */}
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-[#3D271D]/40 rounded-full blur-[150px] pointer-events-none" />
 
-      {/* Decorative Washi Tapes */}
-      <div className="washi-tape washi-tape-lavender top-16 right-10 w-44 rotate-6 hidden lg:block" />
-      <div className="washi-tape washi-tape-pink bottom-20 left-12 w-40 -rotate-3 hidden lg:block" />
-
-      <div className="max-w-6xl mx-auto px-6 relative z-10 space-y-16">
-
+      <div className="max-w-7xl mx-auto px-6 relative z-10 space-y-16">
+        
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#E4E2EB] pb-8">
-          <div className="space-y-3 max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FCE7F0] rounded-full border border-[#F2C9DC]">
-              <span className="font-handwritten text-lg text-[#1C1B1F]">magazine spreads ♡</span>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 border-b border-[#FAF7F2]/15 pb-8">
+          <div className="space-y-4 max-w-2xl">
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#FAF7F2]/10 border border-[#FAF7F2]/20">
+              <Folder className="w-4 h-4 text-[#D8E8F2]" />
+              <span className="text-xs font-mono-tech text-[#FAF7F2] uppercase tracking-widest font-semibold">
+                Signature Portfolio Archive
+              </span>
             </div>
-            <h2 className="font-serif-editorial text-4xl sm:text-6xl font-bold tracking-tight text-[#1C1B1F]">
-              Featured Work & Case Studies
+            <h2 className="font-serif-editorial text-4xl sm:text-6xl font-bold tracking-tight text-[#FAF7F2]">
+              Design File Archive<span className="text-[#F4D8E1]">.</span>
             </h2>
+            <p className="text-[#D2C4BC] text-base sm:text-lg">
+              Click any physical file folder tab to open and inspect the design case study dossier.
+            </p>
           </div>
 
-          <p className="text-sm text-[#5E5B68] max-w-xs font-normal">
-            Each project is presented like an editorial feature spread, detailing problem statements, design systems, and real impact.
-          </p>
+          <div className="flex items-center gap-2 text-xs font-mono-tech text-[#D2C4BC] bg-[#FAF7F2]/10 px-4 py-2 rounded-xl border border-[#FAF7F2]/15">
+            <Bookmark className="w-4 h-4 text-[#F4D8E1]" />
+            <span>5 Curated Project Dossiers</span>
+          </div>
         </div>
 
-        {/* Editorial Project Cards Stack */}
-        <div className="space-y-16">
-          {featuredProjects.map((project, index) => {
-            const isEven = index % 2 === 0;
+        {/* Physical Folder Stack Container */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start min-h-[600px]">
+          
+          {/* Left Column: Stacked Folder File Tabs Selector (Col 5) */}
+          <div className="lg:col-span-5 space-y-4">
+            <p className="text-xs font-mono-tech uppercase tracking-widest text-[#D2C4BC] mb-2 flex items-center gap-2">
+              <Sparkles className="w-3.5 h-3.5 text-[#F4D8E1]" /> Select a Design File:
+            </p>
 
-            return (
-              <div
-                key={project.id}
-                className="group relative bg-[#FAFAFA] rounded-3xl border border-[#E4E2EB] p-6 sm:p-10 shadow-md hover:shadow-2xl transition-all duration-500 overflow-hidden"
-              >
-                {/* Washi Tape Accent on Card */}
-                <div className={`washi-tape ${index === 0 ? 'washi-tape-pink' : index === 1 ? 'washi-tape-lavender' : 'washi-tape-green'} -top-3 ${isEven ? 'left-10' : 'right-10'} w-36 ${isEven ? '-rotate-2' : 'rotate-3'}`} />
+            <div className="space-y-3">
+              {featuredProjects.map((project, idx) => {
+                const theme = folderThemes[project.id] || folderThemes['lento-caffe'];
+                const isExpanded = expandedFolderId === project.id;
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                return (
+                  <div
+                    key={project.id}
+                    onClick={() => handleFolderClick(project)}
+                    data-cursor="OPEN FILE ↗"
+                    className={`folder-card-wrapper p-5 rounded-2xl border-2 transition-all cursor-pointer flex items-center justify-between ${
+                      isExpanded
+                        ? `${theme.tabBg} border-[#2D1E18] shadow-xl translate-x-2`
+                        : 'bg-[#3D271D] border-[#FAF7F2]/20 hover:border-[#FAF7F2]/60 text-[#FAF7F2]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-4">
+                      {/* Folder Icon Badge */}
+                      <div className={`p-2.5 rounded-xl border ${
+                        isExpanded ? 'bg-[#2D1E18] text-[#FAF7F2]' : 'bg-[#2D1E18]/60 text-[#F4D8E1]'
+                      }`}>
+                        {isExpanded ? <FolderOpen className="w-5 h-5" /> : <Folder className="w-5 h-5" />}
+                      </div>
 
-                  {/* Image Column */}
-                  <div className={`lg:col-span-7 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
-                    <ProjectCardImage project={project} onOpenModal={() => setSelectedProject(project)} />
-                  </div>
-
-                  {/* Content Column */}
-                  <div className={`lg:col-span-5 ${isEven ? 'lg:order-2' : 'lg:order-1'} space-y-6`}>
-                    <div className="space-y-2">
-                      <span className="text-xs font-mono uppercase tracking-widest text-[#6C5CE7] font-semibold">
-                        Issue 0{index + 1} • {project.category}
-                      </span>
-                      <h3 className="font-serif-editorial text-3xl sm:text-4xl font-bold text-[#1C1B1F] group-hover:text-[#6C5CE7] transition-colors leading-tight">
-                        {project.title}
-                      </h3>
-                      <p className="font-serif-editorial text-lg italic text-[#5E5B68]">
-                        {project.subtitle}
-                      </p>
-                    </div>
-
-                    <p className="text-sm text-[#5E5B68] leading-relaxed font-normal">
-                      {project.description}
-                    </p>
-
-                    {/* Tags */}
-                    <div className="flex flex-wrap gap-2 pt-1">
-                      {project.tags.map((tag, tIdx) => (
-                        <span
-                          key={tIdx}
-                          className="px-3 py-1 bg-white border border-[#E4E2EB] text-xs text-[#5E5B68] rounded-full"
-                        >
-                          {tag}
+                      <div>
+                        <span className={`text-[10px] font-mono-tech font-bold tracking-widest uppercase block ${
+                          isExpanded ? 'text-[#2D1E18]/70' : 'text-[#D2C4BC]'
+                        }`}>
+                          {theme.folderNo} • {theme.label}
                         </span>
-                      ))}
+                        <h3 className={`font-serif-editorial text-xl font-bold ${
+                          isExpanded ? 'text-[#2D1E18]' : 'text-[#FAF7F2]'
+                        }`}>
+                          {project.title}
+                        </h3>
+                      </div>
                     </div>
 
-                    {/* CTA Buttons */}
-                    <div className="pt-2 flex items-center gap-4 flex-wrap">
+                    <div className="flex items-center gap-2">
+                      <span className={`text-xs font-mono-tech font-semibold px-3 py-1 rounded-full border ${
+                        isExpanded ? 'bg-[#2D1E18] text-[#FAF7F2] border-[#2D1E18]' : 'bg-[#FAF7F2]/10 text-[#D2C4BC] border-transparent'
+                      }`}>
+                        {isExpanded ? 'OPEN' : 'FILE'}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right Column: Active Opened Folder Dossier View (Col 7) */}
+          <div className="lg:col-span-7">
+            {featuredProjects
+              .filter((p) => p.id === expandedFolderId)
+              .map((project) => {
+                const theme = folderThemes[project.id] || folderThemes['lento-caffe'];
+
+                return (
+                  <div
+                    key={project.id}
+                    className={`rounded-3xl border-2 border-[#2D1E18] ${theme.bodyBg} shadow-2xl p-8 space-y-8 animate-fadeIn text-[#2D1E18] relative`}
+                  >
+                    {/* Top Folder Tab Header */}
+                    <div className="flex items-center justify-between border-b-2 border-dashed border-[#2D1E18]/20 pb-6">
+                      <div className="flex items-center gap-3">
+                        <span className={`px-3 py-1 rounded-full ${theme.tabBg} border border-[#2D1E18]/20 text-xs font-mono-tech font-bold uppercase tracking-wider`}>
+                          {theme.folderNo}
+                        </span>
+                        <span className="text-xs font-mono-tech text-[#6E5B54] uppercase tracking-widest font-bold">
+                          {project.category}
+                        </span>
+                      </div>
+
                       <button
                         onClick={() => setSelectedProject(project)}
-                        className="inline-flex items-center gap-2 text-sm font-bold text-[#1C1B1F] group-hover:text-[#6C5CE7] border-b-2 border-[#1C1B1F] group-hover:border-[#6C5CE7] pb-1 transition-all"
+                        className="px-4 py-2 rounded-xl bg-[#2D1E18] text-[#FAF7F2] text-xs font-mono-tech uppercase font-bold flex items-center gap-2 hover:bg-[#3D271D] transition-colors shadow-sm"
                       >
-                        <span>Read Case Study</span>
-                        <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        <span>Full Dossier</span>
+                        <ArrowUpRight className="w-4 h-4 text-[#F4D8E1]" />
+                      </button>
+                    </div>
+
+                    {/* Main Featured Artwork Image Frame */}
+                    <div className="relative aspect-[16/9] rounded-2xl overflow-hidden border-2 border-[#2D1E18] shadow-md group bg-white">
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                      />
+
+                      {/* Click overlay trigger */}
+                      <button
+                        onClick={() => setSelectedProject(project)}
+                        className="absolute inset-0 bg-[#2D1E18]/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-mono-tech text-xs uppercase font-bold tracking-widest gap-2"
+                      >
+                        <Eye className="w-5 h-5 text-[#F4D8E1]" />
+                        <span>Inspect Full Case Study</span>
+                      </button>
+                    </div>
+
+                    {/* Folder Copy & Information */}
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <h3 className="font-serif-editorial text-4xl font-bold text-[#2D1E18]">
+                          {project.title}
+                        </h3>
+                        <span className="text-xs font-mono-tech text-[#6E5B54] font-bold">
+                          {project.fullDetails?.timeline || "2026"}
+                        </span>
+                      </div>
+
+                      <p className="text-base text-[#52372A] leading-relaxed font-normal">
+                        {project.description}
+                      </p>
+
+                      {/* Tool Tags */}
+                      <div className="flex flex-wrap gap-2 pt-2">
+                        {project.tags.map((tag, tIdx) => (
+                          <span
+                            key={tIdx}
+                            className="px-3 py-1 rounded-lg bg-white/80 border border-[#2D1E18]/15 text-[11px] font-mono-tech text-[#2D1E18] font-semibold"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Bottom Action Footer */}
+                    <div className="pt-6 border-t-2 border-dashed border-[#2D1E18]/20 flex items-center justify-between gap-4">
+                      <button
+                        onClick={() => setSelectedProject(project)}
+                        className="py-3.5 px-6 rounded-xl bg-[#2D1E18] text-[#FAF7F2] font-mono-tech text-xs uppercase tracking-widest font-bold flex items-center gap-2 hover:bg-[#3D271D] shadow-md transition-all"
+                      >
+                        <span>Open Case Study Dossier</span>
+                        <ArrowUpRight className="w-4 h-4 text-[#F4D8E1]" />
                       </button>
 
+                      {/* Live External Website Link */}
                       {project.projectUrl && (
                         <a
                           href={project.projectUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-white border border-[#E4E2EB] text-xs font-semibold text-[#5E5B68] hover:text-[#6C5CE7] hover:border-[#6C5CE7] rounded-full transition-all shadow-sm hover:scale-105"
+                          className="px-5 py-3.5 rounded-xl bg-white border-2 border-[#2D1E18] text-[#2D1E18] font-mono-tech text-xs uppercase font-bold flex items-center gap-2 hover:bg-[#FAF7F2] transition-colors"
                         >
-                          <span>
-                            {project.title === 'NEAR'
-                              ? 'Google Drive ↗'
-                              : project.title === 'Lento Caffè'
-                              ? 'Live Prototype ↗'
-                              : project.title === 'VYBE'
-                              ? 'Live Website ↗'
-                              : 'Figma Design ↗'}
-                          </span>
+                          <span>Launch Website</span>
+                          <ExternalLink className="w-4 h-4" />
                         </a>
                       )}
                     </div>
-                  </div>
 
-                </div>
-              </div>
-            );
-          })}
+                  </div>
+                );
+              })}
+          </div>
+
         </div>
 
       </div>
 
-      {/* Case Study Modal Popup */}
-      <CaseStudyModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
+      {/* Case Study Full Modal */}
+      {selectedProject && (
+        <CaseStudyModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+      )}
     </section>
   );
 }

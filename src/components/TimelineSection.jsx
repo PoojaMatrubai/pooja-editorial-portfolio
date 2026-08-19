@@ -1,91 +1,127 @@
 import React from 'react';
-import { Briefcase, Calendar, MapPin, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Briefcase, GraduationCap, Trophy, Sparkles, MapPin, Calendar, Bookmark } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 export default function TimelineSection() {
+  const milestones = [
+    {
+      id: 'transorg',
+      type: 'work',
+      title: 'UI/UX Design Intern',
+      organization: 'TransOrg Analytics',
+      period: 'Jan 2026 — July 2026',
+      location: 'Bengaluru, India',
+      description: 'Worked on enterprise AI products, designing intuitive interfaces, multi-modal telemetry dashboards, and unifying 14+ internal tools into a cohesive Figma design system.',
+      badge: 'Enterprise AI & Analytics',
+      tagBg: 'bg-[#F4D8E1]',
+      icon: Briefcase,
+    },
+    {
+      id: 'mca',
+      type: 'education',
+      title: 'Masters of Computer Applications (MCA)',
+      organization: 'PES University, Bengaluru',
+      period: '2024 — 2026',
+      location: 'Bengaluru, India',
+      description: 'Advanced computer science, web application architecture, and human-computer interaction. Graduated with a 8.03 CGPA.',
+      badge: 'Academic Distinction',
+      tagBg: 'bg-[#D8E8F2]',
+      icon: GraduationCap,
+    },
+    {
+      id: 'near-hackathon',
+      type: 'hackathon',
+      title: 'Pitched Live @ Parallax Hackathon',
+      organization: 'NEAR Location Discovery App',
+      period: '30-Hour Sprint (2025)',
+      location: 'Bengaluru, India',
+      description: 'Designed an end-to-end location discovery product under extreme 30-hour time constraints, creating user flows, high-fidelity Figma screens, and a reusable design system.',
+      badge: '30-hr Design Hackathon',
+      tagBg: 'bg-[#FEF7D8]',
+      icon: Trophy,
+    },
+    {
+      id: 'bca',
+      type: 'education',
+      title: 'Bachelor of Computer Applications (BCA)',
+      organization: "St. Joseph's College / Bengaluru City University",
+      period: '2021 — 2024',
+      location: 'Bengaluru, India',
+      description: 'Core foundation in software engineering, frontend technologies, database management, and UI design principles. Awarded CGPA: 9.0 (A++ Grade).',
+      badge: 'CGPA 9.0 (A++)',
+      tagBg: 'bg-[#EAE6F8]',
+      icon: GraduationCap,
+    },
+  ];
+
   return (
-    <section id="experience" className="py-24 bg-white relative overflow-hidden">
-      {/* Grid Pattern */}
-      <div className="absolute inset-0 bg-grid-paper opacity-40 pointer-events-none" />
-
-      {/* Decorative Washi Tapes */}
-      <div className="washi-tape washi-tape-lavender top-12 right-16 w-36 rotate-2 hidden md:block" />
-
-      <div className="max-w-4xl mx-auto px-6 relative z-10 space-y-16">
+    <section id="experience" className="py-32 bg-[#FAF7F2] relative overflow-hidden bg-polka-dots-light border-t border-[#2D1E18]/10">
+      
+      <div className="max-w-7xl mx-auto px-6 relative z-10 space-y-16">
         
         {/* Section Header */}
-        <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#E2EEDD] rounded-full border border-[#C6DFC0]">
-            <span className="font-handwritten text-lg text-[#1C1B1F]">scrapbook timeline ♡</span>
+        <div className="space-y-4 max-w-2xl">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#D8E8F2] border border-[#2D1E18]/20 shadow-sm">
+            <Bookmark className="w-4 h-4 text-[#2D1E18]" />
+            <span className="text-xs font-mono-tech text-[#2D1E18] uppercase tracking-widest font-bold">
+              Journal & Timeline Archive
+            </span>
           </div>
-          <h2 className="font-serif-editorial text-4xl sm:text-5xl font-bold tracking-tight text-[#1C1B1F]">
-            Work Experience & Milestones
+          <h2 className="font-serif-editorial text-4xl sm:text-6xl font-bold tracking-tight text-[#2D1E18]">
+            Experience & Journey<span className="text-[#8C6E63]">.</span>
           </h2>
-          <p className="text-sm text-[#5E5B68] max-w-md mx-auto font-normal">
-            A chronological look at my industry roles, team collaborations, and hands-on UX internships.
+          <p className="text-[#6E5B54] text-base sm:text-lg">
+            My professional path across enterprise AI design, academic milestones, and rapid hackathon prototypes.
           </p>
         </div>
 
-        {/* Timeline Path Stack */}
-        <div className="relative border-l-2 border-dashed border-[#D8D2E8] ml-4 sm:ml-8 space-y-12 pl-6 sm:pl-10">
-          
-          {personalInfo.experience.map((exp, idx) => (
-            <div key={idx} className="relative group">
-              {/* Timeline Pin Dot */}
-              <div className="absolute -left-[31px] sm:-left-[47px] top-1.5 w-6 h-6 rounded-full bg-[#6C5CE7] border-4 border-white shadow-md flex items-center justify-center">
-                <span className="w-1.5 h-1.5 bg-white rounded-full"></span>
-              </div>
+        {/* Vertical Journal Paper Strip Timeline */}
+        <div className="relative border-l-2 border-dashed border-[#2D1E18]/30 ml-4 sm:ml-8 pl-6 sm:pl-12 space-y-12">
+          {milestones.map((item, idx) => {
+            const IconComp = item.icon;
+            return (
+              <div key={item.id} className="relative group">
+                
+                {/* Timeline Stamp Node */}
+                <div className="absolute -left-[37px] sm:-left-[61px] top-1.5 w-7 h-7 rounded-full bg-[#2D1E18] text-[#FAF7F2] border-2 border-[#FAF7F2] shadow-md flex items-center justify-center group-hover:scale-125 transition-transform duration-300">
+                  <IconComp className="w-3.5 h-3.5" />
+                </div>
 
-              {/* Experience Scrapbook Card */}
-              <div className="bg-[#FAFAFA] p-6 sm:p-8 rounded-3xl border border-[#E4E2EB] shadow-sm hover:shadow-lg transition-all duration-300 relative">
-                <div className="washi-tape washi-tape-pink -top-3 left-6 w-32 -rotate-1" />
-
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                      <span className="px-3 py-1 bg-[#EAE6F8] text-[#6C5CE7] border border-[#D8D2E8] text-xs font-bold rounded-full inline-flex items-center gap-1.5 shadow-sm">
-                        <Calendar className="w-3.5 h-3.5" /> {exp.period}
+                {/* Journal Paper Strip Card */}
+                <div className="p-6 sm:p-8 rounded-3xl bg-white border-2 border-[#2D1E18] shadow-[5px_5px_0px_#2D1E18] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all duration-200 space-y-4">
+                  
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span className={`px-3 py-1 rounded-full border border-[#2D1E18]/20 text-xs font-mono-tech font-bold uppercase text-[#2D1E18] ${item.tagBg}`}>
+                      {item.badge}
+                    </span>
+                    <div className="flex items-center gap-4 text-xs font-mono-tech text-[#6E5B54]">
+                      <span className="flex items-center gap-1.5 font-semibold">
+                        <Calendar className="w-3.5 h-3.5 text-[#2D1E18]" /> {item.period}
                       </span>
-                      <span className="text-xs text-[#5E5B68] font-semibold flex items-center gap-1">
-                        <MapPin className="w-3 h-3 text-[#E84393]" /> {exp.location}
+                      <span className="flex items-center gap-1.5 hidden sm:flex">
+                        <MapPin className="w-3.5 h-3.5 text-[#2D1E18]" /> {item.location}
                       </span>
                     </div>
-                    <h3 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#1C1B1F] group-hover:text-[#6C5CE7] transition-colors">
-                      {exp.title}
+                  </div>
+
+                  <div>
+                    <h3 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2D1E18]">
+                      {item.title}
                     </h3>
-                    <p className="text-base font-semibold text-[#6C5CE7] mt-0.5">
-                      {exp.company}
+                    <p className="text-sm font-mono-tech text-[#8C6E63] font-bold mt-1">
+                      {item.organization}
                     </p>
                   </div>
 
-                  <span className="px-3.5 py-1.5 bg-white border border-[#E4E2EB] text-xs font-bold text-[#1C1B1F] rounded-full self-start sm:self-auto shadow-sm">
-                    Internship
-                  </span>
+                  <p className="text-sm text-[#52372A] leading-relaxed font-normal">
+                    {item.description}
+                  </p>
+
                 </div>
 
-                <p className="text-sm text-[#5E5B68] leading-relaxed font-normal">
-                  {exp.description}
-                </p>
-
-                {/* Key Achievements Bullet Checklist */}
-                <div className="mt-4 pt-4 border-t border-[#F0EDF5] grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#1C1B1F]">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" /> Enterprise AI Interfaces
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" /> Design System Systems
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" /> Developer Collaboration
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" /> User Flow Optimization
-                  </div>
-                </div>
               </div>
-            </div>
-          ))}
-
+            );
+          })}
         </div>
 
       </div>

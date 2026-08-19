@@ -1,128 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Caveat:wght@400..700&family=Covered+By+Your+Grace&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
 :root {
-  --bg-milk: #FAFAFA;
-  --accent-lavender: #EAE6F8;
-  --accent-pink: #FCE7F0;
-  --accent-yellow: #FEF5D0;
-  --accent-green: #E2EEDD;
-  --text-primary: #1C1B1F;
-  --text-muted: #5E5B68;
-  --border-light: #E4E2EB;
+  --bg-cream: #FAF7F2;
+  --bg-cream-card: #F4EFE6;
+  --bg-brown-dark: #2D1E18;
+  --bg-brown-medium: #3D271D;
+  --bg-brown-light: #52372A;
+  
+  --powder-blue: #D8E8F2;
+  --powder-blue-light: #EBF3F8;
+  --dusty-pink: #F4D8E1;
+  --dusty-pink-light: #FAF0F4;
+  --butter-yellow: #FEF7D8;
+  --soft-lavender: #EAE6F8;
+
+  --text-brown: #2D1E18;
+  --text-brown-muted: #6E5B54;
+  --text-cream: #FAF7F2;
+  --text-cream-muted: #D2C4BC;
+
+  --border-subtle-brown: rgba(45, 30, 24, 0.12);
+  --border-subtle-cream: rgba(250, 247, 242, 0.18);
+
+  --shadow-paper: 0 12px 35px -5px rgba(45, 30, 24, 0.08), 0 4px 12px -2px rgba(45, 30, 24, 0.04);
+  --shadow-folder: 0 20px 45px -10px rgba(32, 18, 13, 0.25), 0 8px 16px -4px rgba(32, 18, 13, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--bg-milk);
-  color: var(--text-primary);
+  background-color: var(--bg-cream);
+  color: var(--text-brown);
   font-family: 'Plus Jakarta Sans', sans-serif;
   overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, .font-serif-editorial {
-  font-family: 'Playfair Display', 'Cormorant Garamond', serif;
+/* Typography Classes */
+.font-serif-editorial {
+  font-family: 'Playfair Display', Georgia, serif;
 }
 
 .font-handwritten {
   font-family: 'Caveat', 'Covered By Your Grace', cursive;
 }
 
-.font-script {
-  font-family: 'Sacramento', cursive;
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
 }
 
-/* Custom Grid & Texture Backgrounds */
-.bg-grid-paper {
+/* Polka Dot Patterns */
+.bg-polka-dots-light {
+  background-color: var(--bg-cream);
+  background-image: radial-gradient(rgba(45, 30, 24, 0.12) 1.5px, transparent 1.5px);
   background-size: 24px 24px;
-  background-image: 
-    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
 }
 
-.bg-dot-pattern {
-  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px);
-  background-size: 16px 16px;
+.bg-polka-dots-blue {
+  background-color: var(--powder-blue-light);
+  background-image: radial-gradient(rgba(45, 30, 24, 0.1) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
 }
 
-.bg-check-pattern {
-  background-color: #FAFAFA;
-  background-image: linear-gradient(45deg, #F3EFFC 25%, transparent 25%), 
-                    linear-gradient(-45deg, #F3EFFC 25%, transparent 25%), 
-                    linear-gradient(45deg, transparent 75%, #F3EFFC 75%), 
-                    linear-gradient(-45deg, transparent 75%, #F3EFFC 75%);
+.bg-polka-dots-dark {
+  background-color: var(--bg-brown-dark);
+  background-image: radial-gradient(rgba(250, 247, 242, 0.15) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+.bg-grid-paper {
   background-size: 32px 32px;
-  background-position: 0 0, 0 16px, 16px -16px, -16px 0px;
+  background-image: 
+    linear-gradient(to right, rgba(45, 30, 24, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(45, 30, 24, 0.04) 1px, transparent 1px);
 }
 
-/* Scrapbook & Editorial Elements */
-.polaroid-card {
+/* Tactile Paper Cards & Shadows */
+.paper-card {
   background: #FFFFFF;
-  padding: 16px 16px 28px 16px;
-  box-shadow: 0 12px 32px -8px rgba(28, 27, 31, 0.12), 0 4px 12px -2px rgba(28, 27, 31, 0.06);
-  border: 1px solid #EFECE9;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  border: 1px solid var(--border-subtle-brown);
+  box-shadow: var(--shadow-paper);
+  border-radius: 20px;
 }
 
-.polaroid-card:hover {
-  transform: translateY(-6px) rotate(-1deg) scale(1.02);
-  box-shadow: 0 20px 40px -12px rgba(28, 27, 31, 0.18), 0 8px 16px -4px rgba(28, 27, 31, 0.08);
+.paper-card-cream {
+  background: var(--bg-cream-card);
+  border: 1px solid var(--border-subtle-brown);
+  box-shadow: var(--shadow-paper);
+  border-radius: 20px;
 }
 
-.washi-tape {
+.paper-card-brown {
+  background: var(--bg-brown-dark);
+  color: var(--text-cream);
+  border: 1px solid var(--border-subtle-cream);
+  box-shadow: var(--shadow-folder);
+  border-radius: 20px;
+}
+
+/* Taped Polaroid Styling */
+.polaroid-frame {
+  background: #FFFFFF;
+  padding: 14px 14px 24px 14px;
+  box-shadow: 0 16px 36px -8px rgba(45, 30, 24, 0.15);
+  border: 1px solid rgba(45, 30, 24, 0.08);
+  border-radius: 12px;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.polaroid-frame:hover {
+  transform: translateY(-6px) rotate(-1.5deg) scale(1.02);
+  box-shadow: 0 24px 48px -12px rgba(45, 30, 24, 0.22);
+}
+
+/* Washi Tape Strip Accents */
+.washi-tape-strip {
   position: absolute;
-  height: 28px;
-  background: rgba(254, 245, 208, 0.85);
+  height: 26px;
+  background: rgba(254, 247, 216, 0.85);
   backdrop-filter: blur(2px);
-  border-left: 2px dashed rgba(220, 200, 150, 0.5);
-  border-right: 2px dashed rgba(220, 200, 150, 0.5);
-  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  border-left: 2px dashed rgba(200, 180, 140, 0.4);
+  border-right: 2px dashed rgba(200, 180, 140, 0.4);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
   z-index: 20;
 }
 
 .washi-tape-pink {
-  background: rgba(252, 231, 240, 0.85);
+  background: rgba(244, 216, 225, 0.85);
 }
 
-.washi-tape-lavender {
-  background: rgba(234, 230, 248, 0.85);
+.washi-tape-blue {
+  background: rgba(216, 232, 242, 0.85);
 }
 
-.washi-tape-green {
-  background: rgba(226, 238, 221, 0.85);
+/* Folder Stack Transitions */
+.folder-tab-shape {
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
 }
 
-/* Animations */
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-8px) rotate(2deg); }
+.folder-card-wrapper {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, filter 0.4s ease;
 }
 
-@keyframes wiggleSticker {
-  0%, 100% { transform: rotate(0deg) scale(1); }
-  25% { transform: rotate(-4deg) scale(1.05); }
-  75% { transform: rotate(4deg) scale(1.05); }
+.folder-card-wrapper:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 25px 55px -12px rgba(32, 18, 13, 0.3);
 }
 
-.animate-float {
-  animation: floatSlow 4s ease-in-out infinite;
+/* Die-cut Ticket Cutouts */
+.ticket-border {
+  position: relative;
 }
 
-.sticker-hover {
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+.ticket-border::before,
+.ticket-border::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  background-color: var(--bg-cream);
+  border-radius: 50%;
+  transform: translateY(-50%);
 }
 
-.sticker-hover:hover {
-  animation: wiggleSticker 0.4s ease-in-out forwards;
+.ticket-border::before {
+  left: -10px;
+}
+
+.ticket-border::after {
+  right: -10px;
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 10px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #FAFAFA;
+  background: var(--bg-cream);
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #D8D2E8;
-  border-radius: 4px;
+  background: #C4B2A9;
+  border-radius: 5px;
+  border: 2px solid var(--bg-cream);
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #BBAEE0;
+  background: #8C6E63;
+}
+
+/* Text Selection */
+::selection {
+  background: var(--powder-blue);
+  color: var(--text-brown);
 }

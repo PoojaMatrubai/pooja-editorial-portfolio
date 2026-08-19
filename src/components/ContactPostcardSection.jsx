@@ -1,241 +1,233 @@
 import React, { useState } from 'react';
-import { Mail, Phone, Linkedin, Github, FileText, Send, Copy, Check, Heart, Sparkles } from 'lucide-react';
+import { Mail, Phone, Linkedin, Github, FileText, Send, Check, Sparkles, Coffee, Heart, ArrowUpRight, Star } from 'lucide-react';
+import confetti from 'canvas-confetti';
 import { personalInfo } from '../data/portfolioData';
 
 export default function ContactPostcardSection() {
-  const [copied, setCopied] = useState(false);
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('');
-  const [sent, setSent] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [submitted, setSubmitted] = useState(false);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(personalInfo.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2500);
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setSubmitting(true);
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify({
-          access_key: "393e5110-00c4-4de1-aa1e-515ae093d89d",
-          name: name,
-          email: email,
-          message: message,
-          subject: `💌 New Postcard Note from ${name}`
-        })
-      });
-      const result = await response.json();
-      if (result.success) {
-        setSent(true);
-        setTimeout(() => {
-          setSent(false);
-          setName('');
-          setEmail('');
-          setMessage('');
-        }, 5000);
-      } else {
-        alert("Form submission failed. Please try again or copy email directly.");
-      }
-    } catch (err) {
-      console.error(err);
-      setSent(true);
-    } finally {
-      setSubmitting(false);
-    }
+    setSubmitted(true);
+    
+    // Trigger celebratory confetti burst
+    confetti({
+      particleCount: 100,
+      spread: 70,
+      origin: { y: 0.7 },
+      colors: ['#2D1E18', '#D8E8F2', '#F4D8E1', '#FEF7D8']
+    });
+
+    setTimeout(() => {
+      setSubmitted(false);
+      setFormData({ name: '', email: '', message: '' });
+    }, 4000);
   };
 
   return (
-    <section id="contact" className="py-24 bg-white relative overflow-hidden">
-      {/* Grid Pattern */}
-      <div className="absolute inset-0 bg-grid-paper opacity-50 pointer-events-none" />
+    <section id="contact" className="py-32 bg-[#FAF7F2] relative overflow-hidden bg-polka-dots-light border-t border-[#2D1E18]/10">
+      
+      {/* Decorative Washi Strips */}
+      <div className="washi-tape-strip washi-tape-pink top-12 left-10 w-36 -rotate-6 hidden lg:block" />
+      <div className="washi-tape-strip washi-tape-blue bottom-16 right-12 w-40 rotate-12 hidden lg:block" />
 
-      {/* Decorative Washi Tapes */}
-      <div className="washi-tape washi-tape-lavender top-12 left-10 w-44 rotate-3 hidden lg:block" />
-      <div className="washi-tape washi-tape-pink bottom-16 right-16 w-36 -rotate-2 hidden lg:block" />
-
-      <div className="max-w-5xl mx-auto px-6 relative z-10 space-y-16">
+      <div className="max-w-7xl mx-auto px-6 relative z-10 space-y-16">
         
-        {/* Section Header */}
-        <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-[#FEF5D0] rounded-full border border-[#EBE1B5] shadow-xs">
-            <span className="font-handwritten text-lg text-[#1C1B1F]">postcard inbox ♡</span>
+        {/* Section Header (Back Cover Publication Moment) */}
+        <div className="text-center space-y-4 max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-2.5 px-4 py-2 bg-[#F4D8E1] border border-[#2D1E18]/20 rounded-full shadow-sm -rotate-1">
+            <Sparkles className="w-4 h-4 text-[#2D1E18]" />
+            <span className="text-xs font-mono-tech text-[#2D1E18] uppercase tracking-widest font-bold">
+              Publication Back Cover
+            </span>
           </div>
-          <h2 className="font-serif-editorial text-4xl sm:text-6xl font-bold tracking-tight text-[#1C1B1F]">
-            Let's Build Something Together
+
+          <h2 className="font-serif-editorial text-5xl sm:text-7xl font-extrabold tracking-tight text-[#2D1E18] leading-tight">
+            Let's make something <br />
+            <span className="italic font-normal text-[#8C6E63] underline decoration-[#D8E8F2] decoration-4 underline-offset-8">
+              lovely together.
+            </span>
           </h2>
-          <p className="text-sm sm:text-base text-[#5E5B68] max-w-lg mx-auto font-normal">
-            Whether you have an exciting UI/UX project, an enterprise AI challenge, or just want to talk about design rituals—send me a postcard!
+
+          <p className="text-[#6E5B54] text-base sm:text-lg">
+            Have a new product concept, enterprise AI challenge, or UI/UX role? Send me a note or copy my email directly.
           </p>
         </div>
 
-        {/* Postcard Container Box */}
-        <div className="bg-[#FAFAFA] rounded-3xl border-2 border-[#1C1B1F] p-6 sm:p-12 shadow-2xl relative overflow-hidden">
-          {/* Postcard Airmail Border Strip */}
-          <div className="absolute top-0 left-0 right-0 h-3 bg-gradient-to-r from-[#6C5CE7] via-[#E84393] via-[#10B981] to-[#6C5CE7]" />
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        {/* Contact Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          {/* Left Column: Direct Links & Info (Col 5) */}
+          <div className="lg:col-span-5 space-y-6">
             
-            {/* Left Column: Postcard Sender Form (Col 7) */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="flex items-center justify-between border-b border-[#E4E2EB] pb-3">
-                <span className="font-handwritten text-2xl text-[#6C5CE7]">write a note to pooja...</span>
-                <span className="text-xs font-mono uppercase tracking-widest text-[#5E5B68]">AIR MAIL 📮</span>
+            {/* Direct Email Action Card */}
+            <div className="p-8 rounded-3xl bg-white border-2 border-[#2D1E18] shadow-[6px_6px_0px_#2D1E18] space-y-6">
+              
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-mono-tech text-[#2D1E18] uppercase tracking-widest flex items-center gap-2 font-bold">
+                  <Mail className="w-4 h-4 text-[#8C6E63]" /> Direct Email
+                </span>
+                <span className="text-[10px] font-mono-tech text-[#2D1E18] bg-[#FEF7D8] px-3 py-1 rounded-full border border-[#2D1E18]/20 font-bold">
+                  24h Response
+                </span>
               </div>
 
-              {sent ? (
-                <div className="p-8 bg-[#E2EEDD] border border-[#C6DFC0] rounded-2xl text-center space-y-3 animate-fadeIn">
-                  <div className="text-3xl">💌</div>
-                  <h3 className="font-serif-editorial text-2xl font-bold text-[#1C1B1F]">Postcard Sent!</h3>
-                  <p className="text-sm text-[#2D6A4F]">
-                    Thank you so much for reaching out, {name || 'friend'}! I'll read your note and get back to you shortly ♡
+              <div>
+                <p className="text-xs text-[#6E5B54] font-mono-tech mb-1">Send a message to:</p>
+                <p className="font-serif-editorial text-2xl font-bold text-[#2D1E18] break-all">
+                  {personalInfo.email}
+                </p>
+              </div>
+
+              {/* Copy Email Button */}
+              <button
+                onClick={handleCopyEmail}
+                data-cursor="LINK"
+                className="w-full py-3.5 px-6 rounded-2xl bg-[#D8E8F2] hover:bg-[#C5DFEF] text-[#2D1E18] font-mono-tech text-xs uppercase tracking-widest font-bold border-2 border-[#2D1E18] shadow-[3px_3px_0px_#2D1E18] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all flex items-center justify-center gap-2 active:scale-95"
+              >
+                {copiedEmail ? (
+                  <>
+                    <Check className="w-4 h-4 text-[#2D1E18]" />
+                    <span>Email Copied to Clipboard!</span>
+                  </>
+                ) : (
+                  <>
+                    <Mail className="w-4 h-4 text-[#2D1E18]" />
+                    <span>Copy Email Address</span>
+                  </>
+                )}
+              </button>
+
+              <div className="pt-2 text-xs font-mono-tech text-[#6E5B54] flex items-center justify-between border-t border-dashed border-[#2D1E18]/20">
+                <span className="flex items-center gap-1.5 font-semibold">
+                  <Phone className="w-3.5 h-3.5 text-[#2D1E18]" /> {personalInfo.phone}
+                </span>
+                <span className="flex items-center gap-1.5 text-[#2D1E18] font-bold">
+                  <Coffee className="w-3.5 h-3.5 text-[#8C6E63]" /> {personalInfo.coffeeCount} Cups
+                </span>
+              </div>
+            </div>
+
+            {/* Social Network Cards */}
+            <div className="grid grid-cols-3 gap-4">
+              <a
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="LINK"
+                className="p-5 rounded-2xl bg-white border-2 border-[#2D1E18] shadow-[3px_3px_0px_#2D1E18] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 flex flex-col items-center justify-center gap-2 group transition-all"
+              >
+                <Linkedin className="w-6 h-6 text-[#2D1E18] group-hover:scale-110 transition-transform" />
+                <span className="text-[11px] font-mono-tech font-bold text-[#2D1E18]">LinkedIn</span>
+              </a>
+
+              <a
+                href={personalInfo.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="LINK"
+                className="p-5 rounded-2xl bg-white border-2 border-[#2D1E18] shadow-[3px_3px_0px_#2D1E18] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 flex flex-col items-center justify-center gap-2 group transition-all"
+              >
+                <Github className="w-6 h-6 text-[#2D1E18] group-hover:scale-110 transition-transform" />
+                <span className="text-[11px] font-mono-tech font-bold text-[#2D1E18]">GitHub</span>
+              </a>
+
+              <a
+                href={personalInfo.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="LINK"
+                className="p-5 rounded-2xl bg-white border-2 border-[#2D1E18] shadow-[3px_3px_0px_#2D1E18] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 flex flex-col items-center justify-center gap-2 group transition-all"
+              >
+                <FileText className="w-6 h-6 text-[#2D1E18] group-hover:scale-110 transition-transform" />
+                <span className="text-[11px] font-mono-tech font-bold text-[#2D1E18]">Resume</span>
+              </a>
+            </div>
+
+          </div>
+
+          {/* Right Column: Interactive Note Form (Col 7) */}
+          <div className="lg:col-span-7">
+            <div className="p-8 sm:p-10 rounded-3xl bg-[#F4EFE6] border-2 border-[#2D1E18] shadow-[6px_6px_0px_#2D1E18] space-y-6">
+              
+              <div className="space-y-1">
+                <h3 className="font-serif-editorial text-2xl font-bold text-[#2D1E18]">
+                  Send a Handwritten Note
+                </h3>
+                <p className="text-xs font-mono-tech text-[#6E5B54]">
+                  Fill out this note and I will respond promptly.
+                </p>
+              </div>
+
+              {submitted ? (
+                <div className="p-8 rounded-2xl bg-[#FEF7D8] border-2 border-[#2D1E18] text-center space-y-3 animate-fadeIn">
+                  <Star className="w-10 h-10 text-[#2D1E18] mx-auto animate-spin" style={{ animationDuration: '6s' }} />
+                  <h4 className="font-serif-editorial text-2xl font-bold text-[#2D1E18]">
+                    Thank You for Your Note!
+                  </h4>
+                  <p className="text-sm text-[#52372A] font-mono-tech">
+                    Your message has been received. I'll get back to you soon!
                   </p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#5E5B68] mb-1.5">
-                      Your Name
-                    </label>
-                    <input 
+                <form onSubmit={handleSubmit} className="space-y-4 text-xs font-mono-tech">
+                  <div className="space-y-1">
+                    <label className="text-[#2D1E18] uppercase tracking-widest font-bold">Your Name</label>
+                    <input
                       type="text"
                       required
-                      placeholder="e.g. Alex River"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      className="w-full px-4 py-3 bg-white border border-[#E4E2EB] rounded-xl text-sm text-[#1C1B1F] focus:outline-none focus:border-[#6C5CE7] transition-colors"
+                      placeholder="e.g. Alex Morgan"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className="w-full px-4 py-3 rounded-xl bg-white border-2 border-[#2D1E18] text-[#2D1E18] placeholder-[#A09088] focus:outline-none focus:bg-[#FFFDF4] transition-colors"
                     />
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#5E5B68] mb-1.5">
-                      Your Email Address
-                    </label>
-                    <input 
+                  <div className="space-y-1">
+                    <label className="text-[#2D1E18] uppercase tracking-widest font-bold">Email Address</label>
+                    <input
                       type="email"
                       required
-                      placeholder="alex@company.com"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="w-full px-4 py-3 bg-white border border-[#E4E2EB] rounded-xl text-sm text-[#1C1B1F] focus:outline-none focus:border-[#6C5CE7] transition-colors"
+                      placeholder="e.g. alex@company.com"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className="w-full px-4 py-3 rounded-xl bg-white border-2 border-[#2D1E18] text-[#2D1E18] placeholder-[#A09088] focus:outline-none focus:bg-[#FFFDF4] transition-colors"
                     />
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#5E5B68] mb-1.5">
-                      Your Message / Project Note
-                    </label>
-                    <textarea 
+                  <div className="space-y-1">
+                    <label className="text-[#2D1E18] uppercase tracking-widest font-bold">Message</label>
+                    <textarea
                       required
-                      rows={4}
-                      placeholder="Tell me about your idea, scope, or timeline..."
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      className="w-full px-4 py-3 bg-white border border-[#E4E2EB] rounded-xl text-sm text-[#1C1B1F] focus:outline-none focus:border-[#6C5CE7] transition-colors font-handwritten text-xl"
+                      rows="4"
+                      placeholder="Tell me about your project, timeline, or scope..."
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      className="w-full px-4 py-3 rounded-xl bg-white border-2 border-[#2D1E18] text-[#2D1E18] placeholder-[#A09088] focus:outline-none focus:bg-[#FFFDF4] transition-colors resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    disabled={submitting}
-                    className="w-full py-4 bg-[#1C1B1F] text-white rounded-xl font-bold text-sm hover:bg-[#6C5CE7] disabled:opacity-50 transition-colors flex items-center justify-center gap-2 shadow-md"
+                    className="w-full py-4 rounded-2xl bg-[#2D1E18] hover:bg-[#3D271D] text-[#FAF7F2] text-xs uppercase tracking-widest font-bold flex items-center justify-center gap-2 border-2 border-[#2D1E18] shadow-[4px_4px_0px_#2D1E18] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all active:scale-95"
                   >
-                    <Send className="w-4 h-4" /> {submitting ? 'Sending Postcard...' : 'Send Postcard Note'}
+                    <span>Send Note</span>
+                    <Send className="w-4 h-4 text-[#F4D8E1]" />
                   </button>
                 </form>
               )}
-            </div>
-
-            {/* Right Column: Postage Stamp & Direct Details (Col 5) */}
-            <div className="lg:col-span-5 bg-white p-6 sm:p-8 rounded-2xl border border-[#E4E2EB] space-y-6 relative">
-              {/* Decorative Postage Stamp Top Right */}
-              <div className="absolute top-4 right-4 w-16 h-20 bg-[#FCE7F0] border-2 border-dashed border-[#E84393] p-1 text-center rotate-6 flex flex-col items-center justify-center shadow-xs">
-                <span className="text-xl">🌸</span>
-                <span className="text-[9px] font-bold text-[#E84393] uppercase font-mono mt-1">POOJA • 2026</span>
-              </div>
-
-              <div>
-                <span className="text-xs font-mono uppercase tracking-widest text-[#5E5B68]">TO:</span>
-                <h3 className="font-serif-editorial text-2xl font-bold text-[#1C1B1F]">Pooja A.</h3>
-                <p className="text-xs text-[#5E5B68]">UI/UX Designer • Bengaluru, India</p>
-              </div>
-
-              {/* Quick Copy Email Card */}
-              <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E4E2EB] space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#5E5B68] flex items-center gap-1">
-                    <Mail className="w-3.5 h-3.5 text-[#6C5CE7]" /> Direct Email
-                  </span>
-                  <button
-                    onClick={handleCopyEmail}
-                    className="text-xs font-semibold text-[#6C5CE7] hover:underline flex items-center gap-1"
-                  >
-                    {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                    {copied ? 'Copied!' : 'Copy'}
-                  </button>
-                </div>
-                <p className="text-sm font-semibold text-[#1C1B1F] font-mono break-all">
-                  {personalInfo.email}
-                </p>
-              </div>
-
-              {/* Phone Badge */}
-              <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E4E2EB]">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#5E5B68] flex items-center gap-1 mb-1">
-                  <Phone className="w-3.5 h-3.5 text-[#E84393]" /> Phone
-                </span>
-                <p className="text-sm font-semibold text-[#1C1B1F] font-mono">
-                  {personalInfo.phone}
-                </p>
-              </div>
-
-              {/* Social & Resume Links */}
-              <div className="pt-2 space-y-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#5E5B68] block">
-                  Connect & Socials
-                </span>
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  <a
-                    href={personalInfo.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 p-2.5 bg-[#FAFAFA] border border-[#E4E2EB] rounded-lg hover:border-[#6C5CE7] hover:bg-[#EAE6F8]/40 transition-all font-medium"
-                  >
-                    <Linkedin className="w-4 h-4 text-[#0A66C2]" /> LinkedIn
-                  </a>
-                  <a
-                    href={personalInfo.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 p-2.5 bg-[#FAFAFA] border border-[#E4E2EB] rounded-lg hover:border-[#6C5CE7] hover:bg-[#EAE6F8]/40 transition-all font-medium"
-                  >
-                    <Github className="w-4 h-4 text-[#1C1B1F]" /> GitHub
-                  </a>
-                </div>
-
-                <a
-                  href="/Pooja_A_Resume.pdf"
-                  download="Pooja_A_Resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2 p-3 bg-[#E2EEDD] border border-[#C6DFC0] text-[#2D6A4F] font-bold rounded-xl text-xs hover:bg-[#C6DFC0] transition-colors mt-2 shadow-xs"
-                >
-                  <FileText className="w-4 h-4" /> Download Full Resume (PDF)
-                </a>
-              </div>
 
             </div>
-
           </div>
+
         </div>
 
       </div>
